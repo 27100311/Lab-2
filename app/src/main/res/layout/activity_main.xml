@@ -29,7 +29,6 @@
             android:text="DELETE CITY" />
     </LinearLayout>
 
-    <!-- List -->
     <ListView
         android:id="@+id/city_list"
         android:layout_width="0dp"
@@ -40,7 +39,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Bottom input + confirm -->
     <LinearLayout
         android:id="@+id/bottom_bar"
         android:layout_width="0dp"

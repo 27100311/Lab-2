@@ -22,7 +22,7 @@ public class MainActivity extends AppCompatActivity {
     Button btnAddCity, btnDeleteCity, btnConfirm;
     EditText inputCity;
 
-    int selectedPos = -1; // -1 means nothing selected
+    int selectedPos = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,7 +50,6 @@ public class MainActivity extends AppCompatActivity {
 
         dataList = new ArrayList<>(Arrays.asList(cities));
 
-        // IMPORTANT: use your content.xml (must contain ONE TextView)
         cityAdapter = new ArrayAdapter<>(
                 this,
                 R.layout.content,
@@ -59,16 +58,13 @@ public class MainActivity extends AppCompatActivity {
 
         cityList.setAdapter(cityAdapter);
 
-        // Tap to select (so delete button works like screenshot)
         cityList.setOnItemClickListener((parent, view, position, id) -> {
             selectedPos = position;
             cityList.setItemChecked(position, true);
         });
 
-        // ADD CITY button just focuses the input (optional but matches “design”)
         btnAddCity.setOnClickListener(v -> inputCity.requestFocus());
 
-        // CONFIRM adds city
         btnConfirm.setOnClickListener(v -> {
             String newCity = inputCity.getText().toString().trim();
 
@@ -82,7 +78,6 @@ public class MainActivity extends AppCompatActivity {
             inputCity.setText("");
         });
 
-        // DELETE CITY deletes selected city
         btnDeleteCity.setOnClickListener(v -> {
             if (selectedPos == -1) {
                 Toast.makeText(this, "Select a city to delete", Toast.LENGTH_SHORT).show();
@@ -92,7 +87,6 @@ public class MainActivity extends AppCompatActivity {
             dataList.remove(selectedPos);
             cityAdapter.notifyDataSetChanged();
 
-            // clear selection
             selectedPos = -1;
             cityList.clearChoices();
         });
